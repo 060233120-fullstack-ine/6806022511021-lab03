@@ -7,6 +7,23 @@
 // CP2
 //   - รับ onBorrow, onReturn, onRemove จาก App แล้วส่งต่อให้ EquipmentRow
 
-export function EquipmentList() {
-  return <ul></ul>;
+import type { Equipment } from "../types";
+import { EquipmentRow } from "./EquipmentRow";
+
+interface EquipmentListProps {
+  items: Equipment[];
+}
+
+export function EquipmentList({ items }: EquipmentListProps) {
+  if (items.length === 0) {
+    return <p>ไม่มีอุปกรณ์</p>;
+  }
+
+  return (
+    <ul className="equipment-list">
+      {items.map((item) => (
+        <EquipmentRow key={item.id} item={item} />
+      ))}
+    </ul>
+  );
 }
