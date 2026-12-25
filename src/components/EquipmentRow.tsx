@@ -15,9 +15,17 @@ import "./EquipmentRow.css";
 
 interface EquipmentRowProps {
   item: Equipment;
+  onBorrow: (id: number) => void;
+  onReturn: (id: number) => void;
+  onRemove: (id: number) => void;
 }
 
-export function EquipmentRow({ item }: EquipmentRowProps) {
+export function EquipmentRow({
+  item,
+  onBorrow,
+  onReturn,
+  onRemove,
+}: EquipmentRowProps) {
   const isAvailable = item.status === "available";
   const statusText = isAvailable
     ? "ว่าง"
@@ -27,14 +35,23 @@ export function EquipmentRow({ item }: EquipmentRowProps) {
 
   return (
     <li className={isAvailable ? "row free" : "row busy"}>
-      <span className="equipment-name">{item.name}</span>
-      <span className="equipment-status"> • {statusText}</span>
+      <span>
+        {item.name} · {statusText}
+      </span>
 
-      <div className="equipment-actions">
-        <button type="button">
-          {isAvailable ? "ยืม" : "คืน"}
+      <div>
+        {isAvailable ? (
+          <button type="button" onClick={() => onBorrow(item.id)}>
+            ยืม
+          </button>
+        ) : (
+          <button type="button" onClick={() => onReturn(item.id)}>
+            คืน
+          </button>
+        )}
+        <button type="button" onClick={() => onRemove(item.id)}>
+          ลบ
         </button>
-        <button type="button">ลบ</button>
       </div>
     </li>
   );
